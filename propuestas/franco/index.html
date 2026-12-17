@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Grupo Co · Vista previa</title>
+<link rel="icon" href="../../logos/grupoco.svg">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FAF6F1;--ink:#3F0702;--brown:#73341D;--line:#E4D8CC;--muted:#8A6A5B}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:Poppins,system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:110px;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--brown);outline-offset:2px}
+.logo{display:block;width:170px;margin:44px auto 0}
+main>section{max-width:1240px;margin:0 auto;padding:56px 20px 0}
+h2{font-weight:600;font-size:30px;letter-spacing:-.01em}
+.cab{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:22px}
+.cab p,.pista{font-size:14px;color:var(--muted)}.pista{margin:-14px 0 20px}
+.cab a{font-size:14px;font-weight:500;text-underline-offset:4px}
+/* web */
+.web{display:flex;gap:28px;align-items:flex-end}
+.compu{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.marco{position:relative;overflow:hidden}
+.marco iframe{border:0;position:absolute;left:0;top:0;transform-origin:0 0}
+.compu .marco{aspect-ratio:1440/900}
+.celu{flex:none;width:270px;border:7px solid #15100e;border-radius:34px;overflow:hidden;background:#fff}
+.celu .marco{aspect-ratio:390/800}
+/* instagram */
+.ig{display:grid;grid-template-columns:393px minmax(0,1fr);gap:64px;align-items:start}
+.tel{width:393px;max-width:100%;border:9px solid #15100e;border-radius:46px;overflow:hidden;background:#fff;color:#000;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;line-height:1.35}
+.pant{height:760px;overflow-y:auto;scrollbar-width:none}
+.pant::-webkit-scrollbar{display:none}
+.us{font-weight:700;font-size:19px;padding:22px 16px 12px}
+.head{display:flex;align-items:center;gap:20px;padding:0 16px}
+.av{width:84px;height:84px;border-radius:50%;border:1px solid #e5e5e5}
+.st{display:flex;flex:1;justify-content:space-between;text-align:center;font-size:13px}
+.st b{display:block;font-size:17px}
+.bio{padding:12px 16px 0;font-size:14px}.bio b{font-weight:600}.bio span{color:#6b6b6b}.bio i{font-style:normal;color:#00376b;font-weight:600}
+.bt{display:flex;gap:6px;padding:14px 16px 0;font-size:14px;font-weight:600;text-align:center}
+.bt div{flex:1;padding:8px;border-radius:8px;background:#efefef}.bt div:first-child{background:#0074cc;color:#fff}
+.hl{display:flex;gap:20px;padding:18px 16px;font-size:12px;text-align:center}
+.hl img{display:block;width:64px;height:64px;border-radius:50%;border:1px solid #dbdbdb;margin:0 auto 6px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;border-top:1px solid #efefef;padding-top:2px}
+.grid button{position:relative;aspect-ratio:3/4;display:block}
+.grid img{width:100%;height:100%;object-fit:cover;display:block}
+.grid svg{position:absolute;right:7px;top:7px;width:17px;fill:#fff}
+.post[hidden],.perfil[hidden]{display:none}
+.volver{display:flex;align-items:center;gap:14px;width:100%;padding:20px 16px 12px;font-weight:700;font-size:16px;text-align:left}
+.volver svg,.fl svg{width:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.quien{display:flex;align-items:center;gap:10px;padding:6px 14px 10px;font-size:14px;font-weight:600}
+.quien img{width:32px;height:32px;border-radius:50%;border:1px solid #e5e5e5}
+.car{position:relative}
+.tira{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.tira::-webkit-scrollbar{display:none}
+.tira img{flex:0 0 100%;width:100%;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:start;scroll-snap-stop:always;display:block}
+.fl{position:absolute;top:50%;margin-top:-18px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;color:#000}
+.fl svg{width:18px}.fl.a{left:10px}.fl.d{right:10px}.fl[hidden]{display:none}
+.pts{display:flex;justify-content:center;gap:5px;padding:12px}
+.pts i{width:6px;height:6px;border-radius:50%;background:#cfcfcf}.pts i.on{background:#0074cc}
+.txt{padding:0 16px 26px;font-size:14px}.txt b{font-weight:600}
+/* notas */
+.notas{display:grid;gap:0}
+.nota{border-top:1px solid var(--line);padding:16px 0}
+.nota:last-child{border-bottom:1px solid var(--line)}
+label{display:block;font-weight:500;font-size:15px;margin-bottom:6px}
+textarea{display:block;width:100%;min-height:46px;resize:vertical;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+textarea::placeholder{color:var(--muted)}
+textarea:focus{outline:2px solid var(--brown);outline-offset:0}
+.nweb{margin-top:26px}
+.barra{position:fixed;left:0;right:0;bottom:0;background:var(--brown);color:var(--paper);display:flex;justify-content:center;align-items:center;gap:22px;padding:14px 20px calc(14px + env(safe-area-inset-bottom));z-index:5}
+.barra[hidden]{display:none}
+.barra a{background:var(--paper);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;border-radius:6px;padding:10px 18px;white-space:nowrap}
+.barra button{font-size:14px;text-decoration:underline;text-underline-offset:4px;padding:8px 0}
+@media(max-width:860px){
+ main>section{padding-top:44px}
+ .compu{display:none}.web{justify-content:center}.celu{width:min(330px,88vw)}
+ .ig{grid-template-columns:minmax(0,1fr);gap:32px}.tel{margin:0 auto}
+ h2{font-size:26px}
+}
+</style></head><body>
+<img class="logo" src="../../logos/grupoco.svg" alt="Grupo Co">
+<main>
+<section>
+  <div class="cab"><h2>Instagram</h2><p>Tocá cada posteo</p></div>
+  <div class="ig">
+    <div class="tel"><div class="pant" id="pant">
+      <div class="perfil" id="perfil">
+        <div class="us">grupoco.gastronomia</div>
+        <div class="head"><img class="av" src="p/perfil-grupoco.jpg" alt="Foto de perfil"><div class="st"><div><b>6</b>publicaciones</div><div><b>0</b>seguidores</div><div><b>6</b>seguidos</div></div></div>
+        <div class="bio"><b>Grupo Co · Gastronomía</b><br><span>Grupo de restaurantes</span><br>Thunder · Pasta Co · Mar &amp; Vino · Parrilla Co · Bodegón Co · Chinita<br><i>grupoco.co</i></div>
+        <div class="bt"><div>Seguir</div><div>Mensaje</div></div>
+        <div class="hl"><div><img src="p/destacada-crema.jpg" alt="">Locales</div><div><img src="p/destacada-marron.jpg" alt="">Trabajá</div><div><img src="p/destacada-negro.jpg" alt="">Novedades</div></div>
+        <div class="grid" id="grid"></div>
+      </div>
+      <div class="post" id="post" hidden>
+        <button class="volver" id="volver"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg>Publicaciones</button>
+        <div class="quien"><img src="p/perfil-grupoco.jpg" alt="">grupoco.gastronomia</div>
+        <div class="car"><div class="tira" id="tira"></div>
+          <button class="fl a" id="ant" aria-label="Foto anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="fl d" id="sig" aria-label="Foto siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+        <div class="pts" id="pts"><i></i><i></i><i></i></div>
+        <p class="txt" id="txt"></p>
+      </div>
+    </div></div>
+    <div class="notas" id="notas"></div>
+  </div>
+</section>
+<section>
+  <div class="cab"><h2>Página web</h2><a href="../../" target="_blank" rel="noopener">Abrir la página</a></div>
+  <p class="pista">Deslizá adentro de la pantalla</p>
+  <div class="web">
+    <div class="compu"><div class="marco" data-w="1440" data-h="900"><iframe src="../../" title="La página en la compu" loading="lazy"></iframe></div></div>
+    <div class="celu"><div class="marco" data-w="390" data-h="800"><iframe src="../../" title="La página en el celular" loading="lazy"></iframe></div></div>
+  </div>
+  <div class="nweb" id="nweb"></div>
+</section>
+</main>
+<div class="barra" id="barra" hidden><button id="copiar">Copiar</button><a id="mandar" target="_blank" rel="noopener">Mandar por WhatsApp</a></div>
+<script>
+const $=i=>document.getElementById(i);
+const L=[['thunder','Thunder','Bar. birra, pool & fiestas.','Olavarría 3295','thunder___co'],
+['bodegon','Bodegón Co','Comida de bodegón. El patio de la fuente.','Olavarría 3084','bodegon__co'],
+['pasta','Pasta Co','Fresh pasta bar.','Olavarría 3301','pasta__co'],
+['parrilla','Parrilla Co','Parrilla al asador, todos los días.','Olavarría 3044','parrilla_co'],
+['maryvino','Mar & Vino','Pastas, frutos del mar & vino.','Córdoba 3401','pastaco_maryvino'],
+['chinita','Chinita','Bar, vinos & sushi all you can eat.','Olavarría 3026','chinita____bar']];
+let volverA=null;
+L.forEach(l=>{const b=document.createElement('button');b.setAttribute('aria-label','Abrir '+l[1]);
+ b.innerHTML=`<img src="p/${l[0]}-1.jpg" alt=""><svg viewBox="0 0 24 24"><path d="M8 2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M4 7v13h13v2H4a2 2 0 0 1-2-2V7z"/></svg>`;
+ b.onclick=()=>{volverA=b;abrir(l)};$('grid').append(b)});
+const tira=$('tira');
+function abrir(l){tira.innerHTML=[1,2,3].map(k=>`<img src="p/${l[0]}-${k}.jpg" alt="${l[1].replace('&','&amp;')}, ${k} de 3">`).join('');
+ $('txt').innerHTML='<b>grupoco.gastronomia</b> ';$('txt').append(l[2]);$('txt').append(document.createElement('br'),l[3]+' · @'+l[4]);
+ $('perfil').hidden=true;$('post').hidden=false;$('pant').scrollTop=0;tira.scrollLeft=0;punto();$('volver').focus({preventScroll:true})}
+$('volver').onclick=()=>{$('post').hidden=true;$('perfil').hidden=false;if(volverA)volverA.focus()};
+const cual=()=>Math.round(tira.scrollLeft/(tira.clientWidth||1));
+function punto(){const n=cual();[...$('pts').children].forEach((p,i)=>p.classList.toggle('on',i===n));$('ant').hidden=n===0;$('sig').hidden=n===2}
+tira.addEventListener('scroll',punto,{passive:true});
+$('ant').onclick=()=>tira.scrollTo({left:(cual()-1)*tira.clientWidth,behavior:'smooth'});
+$('sig').onclick=()=>tira.scrollTo({left:(cual()+1)*tira.clientWidth,behavior:'smooth'});
+// la web en miniatura, navegable
+const esc=()=>document.querySelectorAll('.marco').forEach(m=>{if(!m.clientWidth)return;const f=m.firstElementChild;f.style.width=m.dataset.w+'px';f.style.height=m.dataset.h+'px';f.style.transform=`scale(${m.clientWidth/m.dataset.w})`});
+addEventListener('resize',esc);esc();
+// correcciones: quedan en el teléfono de quien las escribe hasta que las manda
+const K='grupoco-correcciones';let N={};try{N=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+const campos=['Usuario, foto y bio',...L.map(l=>l[1])];
+const campo=(n,d,id)=>{const c=document.createElement('div');c.className='nota';const a=document.createElement('label');a.htmlFor=id;a.textContent=n;
+ const t=document.createElement('textarea');t.id=id;t.rows=1;t.placeholder='Qué cambiarías';t.value=N[n]||'';
+ t.oninput=()=>{N[n]=t.value;try{localStorage.setItem(K,JSON.stringify(N))}catch(e){}barra()};c.append(a,t);d.append(c)};
+campos.forEach((n,i)=>campo(n,$('notas'),'n'+i));campo('Cambios en la página',$('nweb'),'nw');
+const texto=()=>'Correcciones Grupo Co\n\n'+[...campos,'Cambios en la página'].filter(n=>(N[n]||'').trim()).map(n=>'*'+n+'*\n'+N[n].trim()).join('\n\n');
+function barra(){const hay=Object.values(N).some(v=>v.trim());$('barra').hidden=!hay;$('mandar').href='https://wa.me/?text='+encodeURIComponent(texto())}
+$('copiar').onclick=async()=>{try{await navigator.clipboard.writeText(texto());$('copiar').textContent='Copiado'}catch(e){$('copiar').textContent='No se pudo copiar'}setTimeout(()=>$('copiar').textContent='Copiar',1800)};
+barra();
+</script></body></html>
