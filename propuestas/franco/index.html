@@ -114,14 +114,14 @@ const L=[['thunder','Thunder','Bar. birra, pool & fiestas.','Olavarría 3295','t
 ['parrilla','Parrilla Co','Parrilla al asador, todos los días.','Olavarría 3044','parrilla_co'],
 ['maryvino','Mar & Vino','Pastas, frutos del mar & vino.','Córdoba 3401','pastaco_maryvino'],
 ['chinita','Chinita','Bar, vinos & sushi all you can eat.','Olavarría 3026','chinita____bar']];
-const V=['thunder-2','chinita-3','bodegon-2','pasta-2','maryvino-2'];
+const V=['thunder-2','chinita-3','bodegon-3','pasta-3','maryvino-3'];
 const pieza=(l,k)=>{const n=l[0]+'-'+k,v=V.includes(n),e=document.createElement(v?'video':'img');
- if(v){e.muted=e.autoplay=e.loop=e.playsInline=true;e.setAttribute('muted','');e.setAttribute('playsinline','');e.poster=`p/${n}.jpg?v=7`;e.setAttribute('aria-label',`${l[1]}, ${k} de 3, video`)}
+ if(v){e.muted=e.autoplay=e.loop=e.playsInline=true;e.setAttribute('muted','');e.setAttribute('playsinline','');e.poster=`p/${n}.jpg?v=8`;e.setAttribute('aria-label',`${l[1]}, ${k} de 3, video`)}
  else e.alt=`${l[1]}, ${k} de 3`;
- e.src=`p/${n}.${v?'mp4':'jpg'}?v=7`;return e};
+ e.src=`p/${n}.${v?'mp4':'jpg'}?v=8`;return e};
 let volverA=null;
 L.forEach(l=>{const b=document.createElement('button');b.setAttribute('aria-label','Abrir '+l[1]);
- b.innerHTML=`<img src="p/${l[0]}-1.jpg?v=7" alt=""><svg viewBox="0 0 24 24"><path d="M8 2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M4 7v13h13v2H4a2 2 0 0 1-2-2V7z"/></svg>`;
+ b.innerHTML=`<img src="p/${l[0]}-1.jpg?v=8" alt=""><svg viewBox="0 0 24 24"><path d="M8 2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M4 7v13h13v2H4a2 2 0 0 1-2-2V7z"/></svg>`;
  b.onclick=()=>{volverA=b;abrir(l)};$('grid').append(b)});
 const tira=$('tira');
 function abrir(l){tira.replaceChildren(...[1,2,3].map(k=>pieza(l,k)));
