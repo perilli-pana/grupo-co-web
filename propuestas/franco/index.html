@@ -53,7 +53,7 @@ h2{font-weight:600;font-size:30px;letter-spacing:-.01em}
 .car{position:relative}
 .tira{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .tira::-webkit-scrollbar{display:none}
-.tira img{flex:0 0 100%;width:100%;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:start;scroll-snap-stop:always;display:block}
+.tira img,.tira video{flex:0 0 100%;width:100%;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:start;scroll-snap-stop:always;display:block}
 .fl{position:absolute;top:50%;margin-top:-18px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;color:#000}
 .fl svg{width:18px}.fl.a{left:10px}.fl.d{right:10px}.fl[hidden]{display:none}
 .pts{display:flex;justify-content:center;gap:5px;padding:12px}
@@ -61,7 +61,7 @@ h2{font-weight:600;font-size:30px;letter-spacing:-.01em}
 .txt{padding:0 16px 26px;font-size:14px}.txt b{font-weight:600}
 /* piezas */
 .piezas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.piezas img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#E4D8CC}
+.piezas img,.piezas video{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#E4D8CC}
 .tel{position:sticky;top:24px}
 @media(max-width:860px){
  main>section{padding-top:44px}
@@ -114,15 +114,20 @@ const L=[['thunder','Thunder','Bar. birra, pool & fiestas.','Olavarría 3295','t
 ['parrilla','Parrilla Co','Parrilla al asador, todos los días.','Olavarría 3044','parrilla_co'],
 ['maryvino','Mar & Vino','Pastas, frutos del mar & vino.','Córdoba 3401','pastaco_maryvino'],
 ['chinita','Chinita','Bar, vinos & sushi all you can eat.','Olavarría 3026','chinita____bar']];
+const V=['thunder-2','chinita-3'];
+const pieza=(l,k)=>{const n=l[0]+'-'+k,v=V.includes(n),e=document.createElement(v?'video':'img');
+ if(v){e.muted=e.autoplay=e.loop=e.playsInline=true;e.setAttribute('muted','');e.setAttribute('playsinline','');e.poster=`p/${n}.jpg?v=5`;e.setAttribute('aria-label',`${l[1]}, ${k} de 3, video`)}
+ else e.alt=`${l[1]}, ${k} de 3`;
+ e.src=`p/${n}.${v?'mp4':'jpg'}?v=5`;return e};
 let volverA=null;
 L.forEach(l=>{const b=document.createElement('button');b.setAttribute('aria-label','Abrir '+l[1]);
- b.innerHTML=`<img src="p/${l[0]}-1.jpg?v=4" alt=""><svg viewBox="0 0 24 24"><path d="M8 2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M4 7v13h13v2H4a2 2 0 0 1-2-2V7z"/></svg>`;
+ b.innerHTML=`<img src="p/${l[0]}-1.jpg?v=5" alt=""><svg viewBox="0 0 24 24"><path d="M8 2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M4 7v13h13v2H4a2 2 0 0 1-2-2V7z"/></svg>`;
  b.onclick=()=>{volverA=b;abrir(l)};$('grid').append(b)});
 const tira=$('tira');
-function abrir(l){tira.innerHTML=[1,2,3].map(k=>`<img src="p/${l[0]}-${k}.jpg?v=4" alt="${l[1].replace('&','&amp;')}, ${k} de 3">`).join('');
+function abrir(l){tira.replaceChildren(...[1,2,3].map(k=>pieza(l,k)));
  $('txt').innerHTML='<b>grupoco.gastronomia</b> ';$('txt').append(l[2]);$('txt').append(document.createElement('br'),l[3]+' · @'+l[4]);
  $('perfil').hidden=true;$('post').hidden=false;$('pant').scrollTop=0;tira.scrollLeft=0;punto();$('volver').focus({preventScroll:true})}
-$('volver').onclick=()=>{$('post').hidden=true;$('perfil').hidden=false;if(volverA)volverA.focus()};
+$('volver').onclick=()=>{tira.replaceChildren();$('post').hidden=true;$('perfil').hidden=false;if(volverA)volverA.focus()};
 const cual=()=>Math.round(tira.scrollLeft/(tira.clientWidth||1));
 function punto(){const n=cual();[...$('pts').children].forEach((p,i)=>p.classList.toggle('on',i===n));$('ant').hidden=n===0;$('sig').hidden=n===2}
 tira.addEventListener('scroll',punto,{passive:true});
@@ -132,6 +137,6 @@ $('sig').onclick=()=>tira.scrollTo({left:(cual()+1)*tira.clientWidth,behavior:'s
 const esc=()=>document.querySelectorAll('.marco').forEach(m=>{if(!m.clientWidth)return;const f=m.firstElementChild;f.style.width=m.dataset.w+'px';f.style.height=m.dataset.h+'px';f.style.transform=`scale(${m.clientWidth/m.dataset.w})`});
 addEventListener('resize',esc);esc();
 // las fotos en grande, una fila por local
-L.forEach(l=>[1,2,3].forEach(k=>{const i=new Image();i.src=`p/${l[0]}-${k}.jpg?v=4`;i.alt=`${l[1]}, ${k} de 3`;i.loading='lazy';$('piezas').append(i)}));
+L.forEach(l=>[1,2,3].forEach(k=>{if(V.includes(l[0]+'-'+k)&&innerWidth<=860)return;const e=pieza(l,k);if(e.tagName==='IMG')e.loading='lazy';$('piezas').append(e)}));
 try{localStorage.removeItem('grupoco-correcciones')}catch(e){}
 </script></body></html>
