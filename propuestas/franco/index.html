@@ -8,7 +8,7 @@
 <style>
 :root{--paper:#FAF6F1;--ink:#3F0702;--brown:#73341D;--line:#E4D8CC;--muted:#8A6A5B}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--paper);color:var(--ink);font-family:Poppins,system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:110px;overflow-x:hidden}
+body{background:var(--paper);color:var(--ink);font-family:Poppins,system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:72px;overflow-x:clip}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--brown);outline-offset:2px}
@@ -59,23 +59,14 @@ h2{font-weight:600;font-size:30px;letter-spacing:-.01em}
 .pts{display:flex;justify-content:center;gap:5px;padding:12px}
 .pts i{width:6px;height:6px;border-radius:50%;background:#cfcfcf}.pts i.on{background:#0074cc}
 .txt{padding:0 16px 26px;font-size:14px}.txt b{font-weight:600}
-/* notas */
-.notas{display:grid;gap:0}
-.nota{border-top:1px solid var(--line);padding:16px 0}
-.nota:last-child{border-bottom:1px solid var(--line)}
-label{display:block;font-weight:500;font-size:15px;margin-bottom:6px}
-textarea{display:block;width:100%;min-height:46px;resize:vertical;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px}
-textarea::placeholder{color:var(--muted)}
-textarea:focus{outline:2px solid var(--brown);outline-offset:0}
-.nweb{margin-top:26px}
-.barra{position:fixed;left:0;right:0;bottom:0;background:var(--brown);color:var(--paper);display:flex;justify-content:center;align-items:center;gap:22px;padding:14px 20px calc(14px + env(safe-area-inset-bottom));z-index:5}
-.barra[hidden]{display:none}
-.barra a{background:var(--paper);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;border-radius:6px;padding:10px 18px;white-space:nowrap}
-.barra button{font-size:14px;text-decoration:underline;text-underline-offset:4px;padding:8px 0}
+/* piezas */
+.piezas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.piezas img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#E4D8CC}
+.tel{position:sticky;top:24px}
 @media(max-width:860px){
  main>section{padding-top:44px}
  .compu{display:none}.web{justify-content:center}.celu{width:min(330px,88vw)}
- .ig{grid-template-columns:minmax(0,1fr);gap:32px}.tel{margin:0 auto}
+ .ig{grid-template-columns:minmax(0,1fr);gap:32px}.tel{margin:0 auto;position:static}.piezas{display:none}.head{gap:14px}.av{width:74px;height:74px}.st{font-size:12px;gap:8px}
  h2{font-size:26px}
 }
 </style></head><body>
@@ -103,7 +94,7 @@ textarea:focus{outline:2px solid var(--brown);outline-offset:0}
         <p class="txt" id="txt"></p>
       </div>
     </div></div>
-    <div class="notas" id="notas"></div>
+    <div class="piezas" id="piezas"></div>
   </div>
 </section>
 <section>
@@ -113,10 +104,8 @@ textarea:focus{outline:2px solid var(--brown);outline-offset:0}
     <div class="compu"><div class="marco" data-w="1440" data-h="900"><iframe src="../../" title="La página en la compu" loading="lazy"></iframe></div></div>
     <div class="celu"><div class="marco" data-w="390" data-h="800"><iframe src="../../" title="La página en el celular" loading="lazy"></iframe></div></div>
   </div>
-  <div class="nweb" id="nweb"></div>
 </section>
 </main>
-<div class="barra" id="barra" hidden><button id="copiar">Copiar</button><a id="mandar" target="_blank" rel="noopener">Mandar por WhatsApp</a></div>
 <script>
 const $=i=>document.getElementById(i);
 const L=[['thunder','Thunder','Bar. birra, pool & fiestas.','Olavarría 3295','thunder___co'],
@@ -142,15 +131,7 @@ $('sig').onclick=()=>tira.scrollTo({left:(cual()+1)*tira.clientWidth,behavior:'s
 // la web en miniatura, navegable
 const esc=()=>document.querySelectorAll('.marco').forEach(m=>{if(!m.clientWidth)return;const f=m.firstElementChild;f.style.width=m.dataset.w+'px';f.style.height=m.dataset.h+'px';f.style.transform=`scale(${m.clientWidth/m.dataset.w})`});
 addEventListener('resize',esc);esc();
-// correcciones: quedan en el teléfono de quien las escribe hasta que las manda
-const K='grupoco-correcciones';let N={};try{N=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
-const campos=['Usuario, foto y bio',...L.map(l=>l[1])];
-const campo=(n,d,id)=>{const c=document.createElement('div');c.className='nota';const a=document.createElement('label');a.htmlFor=id;a.textContent=n;
- const t=document.createElement('textarea');t.id=id;t.rows=1;t.placeholder='Qué cambiarías';t.value=N[n]||'';
- t.oninput=()=>{N[n]=t.value;try{localStorage.setItem(K,JSON.stringify(N))}catch(e){}barra()};c.append(a,t);d.append(c)};
-campos.forEach((n,i)=>campo(n,$('notas'),'n'+i));campo('Cambios en la página',$('nweb'),'nw');
-const texto=()=>'Correcciones Grupo Co\n\n'+[...campos,'Cambios en la página'].filter(n=>(N[n]||'').trim()).map(n=>'*'+n+'*\n'+N[n].trim()).join('\n\n');
-function barra(){const hay=Object.values(N).some(v=>v.trim());$('barra').hidden=!hay;$('mandar').href='https://wa.me/?text='+encodeURIComponent(texto())}
-$('copiar').onclick=async()=>{try{await navigator.clipboard.writeText(texto());$('copiar').textContent='Copiado'}catch(e){$('copiar').textContent='No se pudo copiar'}setTimeout(()=>$('copiar').textContent='Copiar',1800)};
-barra();
+// las fotos en grande, una fila por local
+L.forEach(l=>[1,2,3].forEach(k=>{const i=new Image();i.src=`p/${l[0]}-${k}.jpg?v=4`;i.alt=`${l[1]}, ${k} de 3`;i.loading='lazy';$('piezas').append(i)}));
+try{localStorage.removeItem('grupoco-correcciones')}catch(e){}
 </script></body></html>
