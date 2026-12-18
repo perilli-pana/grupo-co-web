@@ -1,0 +1,67 @@
+GRUPO CO — CÓMO DEJAR LA WEB ANDANDO EN SU DOMINIO
+====================================================
+
+La web ya está terminada y publicada gratis en GitHub Pages:
+https://perilli-pana.github.io/grupo-co-web/
+No hay que pagar hosting. Lo único que se compra es el dominio.
+
+Son 3 pasos. El 1 y el 2 los hace quien compra el dominio; el 3 es doble clic.
+
+
+1) COMPRAR EL DOMINIO
+---------------------
+· grupoco.com.ar → se compra en nic.ar (con clave fiscal de AFIP del titular). Barato, anual.
+· grupoco.co (estaba libre al 25-sep) → Namecheap, Porkbun o similar, con tarjeta.
+  (grupo.co, grupoco.com y grupo-co.com están tomados.)
+
+
+2) CARGAR LOS DNS (decirle al dominio dónde está la web)
+---------------------------------------------------------
+Hay que cargar estos 5 registros. Siempre los mismos, en cualquier proveedor:
+
+   Tipo    Nombre / Host     Valor
+   A       @                 185.199.108.153
+   A       @                 185.199.109.153
+   A       @                 185.199.110.153
+   A       @                 185.199.111.153
+   CNAME   www               perilli-pana.github.io
+
+(Si el panel pide TTL, dejar el que viene por defecto. "@" = el dominio pelado.)
+
+· Si es .co (Namecheap, Porkbun, etc.): el panel del dominio tiene "DNS" o
+  "Advanced DNS". Borrar los registros que trae de fábrica (parking) y cargar los 5.
+
+· Si es .com.ar: NIC Argentina NO deja cargar registros, sólo "delegar".
+  Lo más simple y gratis es Cloudflare:
+    a. Crear cuenta gratis en cloudflare.com → "Add a site" → poner el dominio → plan Free.
+    b. Cargar los 5 registros de arriba. IMPORTANTE: en cada uno, la nubecita en GRIS
+       ("DNS only"), no naranja.
+    c. Cloudflare muestra 2 servidores (ej. ana.ns.cloudflare.com y bob.ns.cloudflare.com).
+    d. En nic.ar → el dominio → "Delegaciones" → cargar esos 2 servidores.
+    e. Tarda de 1 a 24 h en activarse.
+
+
+3) DOBLE CLIC EN "PONER DOMINIO.command"
+----------------------------------------
+Está en esta misma carpeta (~/grupo-co-web/_publicar/).
+Pregunta el dominio y el usuario de Instagram de Grupo Co (si ya existe) y hace solo:
+  · le avisa a GitHub el dominio nuevo
+  · arregla la imagen que aparece al compartir el link por WhatsApp
+  · activa el botón de Instagram de Grupo Co en la web
+  · sube todo y revisa si el DNS ya apunta
+  · activa el candado (https). Si todavía no puede, avisa: volver a correrlo en 1 hora.
+
+Si macOS no lo deja abrir la primera vez: clic derecho → Abrir.
+Necesita estar logueado en GitHub (ya lo está en la Mac de Marcos).
+
+
+Y DESPUÉS
+---------
+· Mandar el link por WhatsApp a uno mismo: tiene que salir la tarjeta crema con el logo.
+· Poner el link en la bio del Instagram de Grupo Co y de los 6 locales.
+· Opcional: Google Business / Search Console no hacen falta para que ande.
+
+Datos que viven en la web (si cambian, se tocan en index.html):
+  horarios y direcciones de los 6 · WhatsApp de reservas de cada uno ·
+  mail de CV: rrhhcrafterlab@gmail.com
+  OJO: Chinita figura "Todos los días, de noche" — falta confirmar si abre 19 o 20.
